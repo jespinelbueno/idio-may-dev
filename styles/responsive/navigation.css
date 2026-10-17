@@ -59,10 +59,10 @@
     overflow: hidden;
   }
 
-  :is(.home-nav, .services-nav).is-menu-open {
+  :is(.home-nav, .services-nav).is-menu-open.is-menu-revealed {
     background: transparent;
-    /* Keep the sticky bar behind the circle until it covers the viewport. */
-    transition: background-color 0s linear var(--menu-reveal-duration), color 180ms ease;
+    /* The shared controller sets this only after the circle finishes expanding. */
+    transition: background-color 0s, color 180ms ease;
   }
 
   :is(.home-nav__brand, .services-nav__brand) {
@@ -164,7 +164,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.home-nav, .services-nav).is-menu-open,
+  :is(.home-nav, .services-nav).is-menu-open.is-menu-revealed,
   .nav-circle,
   .nav-circle__rotor,
   :is(.home-nav__links, .services-nav__links) {

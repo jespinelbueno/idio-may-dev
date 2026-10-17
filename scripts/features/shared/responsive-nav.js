@@ -6,6 +6,7 @@ export const initResponsiveNav = ({ navSelector, transitionSelector }) => {
   if (!nav || !offer || !toggle || !links) return;
 
   const compact = window.matchMedia("(max-width: 640px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const circle = document.createElement("span");
   circle.className = "nav-circle";
   circle.setAttribute("aria-hidden", "true");
@@ -18,6 +19,7 @@ export const initResponsiveNav = ({ navSelector, transitionSelector }) => {
   let previousLinksHeight = null;
   const setMenuOpen = (open, returnFocus = false) => {
     nav.classList.toggle("is-menu-open", open);
+    nav.classList.toggle("is-menu-revealed", open && compact.matches && reducedMotion.matches);
     document.documentElement.classList.toggle(
       "has-open-mobile-menu",
       open && compact.matches
@@ -34,7 +36,11 @@ export const initResponsiveNav = ({ navSelector, transitionSelector }) => {
     const offerTop = offer.getBoundingClientRect().top;
     const navHeight = nav.offsetHeight;
     const linksHeight = links.offsetHeight;
-    nav.classList.toggle("is-sticky", offerTop <= navHeight);
+    // Scroll locking can move page landmarks. Preserve the bar throughout the
+    // mobile reveal, then resume normal scroll tracking when the menu closes.
+    if (!compact.matches || !nav.classList.contains("is-menu-open")) {
+      nav.classList.toggle("is-sticky", offerTop <= navHeight);
+    }
     if (navHeight !== previousNavHeight) {
       document.body.style.setProperty("--nav-height", `${navHeight}px`);
       previousNavHeight = navHeight;
@@ -48,6 +54,17 @@ export const initResponsiveNav = ({ navSelector, transitionSelector }) => {
     if (animationFrame !== null) return;
     animationFrame = window.requestAnimationFrame(updateNav);
   };
+  circle.addEventListener("transitionend", (event) => {
+    if (event.target === circle && event.propertyName === "transform"
+      && compact.matches && nav.classList.contains("is-menu-open")) {
+      nav.classList.add("is-menu-revealed");
+    }
+  });
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches && compact.matches && nav.classList.contains("is-menu-open")) {
+      nav.classList.add("is-menu-revealed");
+    }
+  });
   toggle.addEventListener("click", () => setMenuOpen(toggle.getAttribute("aria-expanded") !== "true"));
   links.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenuOpen(false);
