@@ -588,7 +588,6 @@
   .values-section { min-height: 0; width: 100%; padding: var(--editorial-space) var(--page-gutter); overflow: hidden; background: var(--paper); }
   .values-section::before {
     inset: 0;
-    opacity: 0.3;
     background:
       url("../../../assets/media/home/values/mobile/values-glow-top.svg") 65% top / 175% auto no-repeat,
       url("../../../assets/media/home/values/mobile/values-glow-bottom.svg") 20% bottom / 195% auto no-repeat;

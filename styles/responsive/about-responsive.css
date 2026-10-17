@@ -27,7 +27,6 @@
   .about-page { --page-gutter: clamp(1.25rem, 5vw, 2rem); }
   .about-hero__image { object-position: 50% 45%; }
   .about-narrative .about-hero__title { font-size: clamp(3rem, 12vw, 4.5rem); }
-  .about-background { background: var(--paper); }
   .about-story { padding-top: 2.5rem; padding-bottom: 4.5rem; }
   .about-story__layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "founder" "start" "journey" "collage"; gap: 2rem; max-width: 32rem; }
   .about-story__intro { display: contents; }
@@ -57,7 +56,13 @@
   .about-next__scribble--bottom { display: none; }
   .about-team, .about-team.is-scroll-stack { height: auto; padding: 3.5rem var(--page-gutter) 2.5rem; }
   .about-team__stage { position: relative; padding: 0; height: auto; max-width: 32rem; margin-inline: auto; }
-  .about-team__background { inset: -3.5rem auto -2.5rem 50%; width: 100cqw; transform: translateX(-50%); background: radial-gradient(ellipse at 90% 60%, #f5cf6833, transparent 70%), var(--paper); }
+  .about-team__background { inset: -3.5rem auto -2.5rem 50%; width: 100cqw; transform: translateX(-50%); }
+  .about-team__background::after {
+    height: clamp(16rem, 45svh, 26rem);
+    background: linear-gradient(to bottom, transparent 0%, rgb(247 242 233 / 0.16) 25%, rgb(247 242 233 / 0.5) 50%, rgb(247 242 233 / 0.84) 75%, var(--paper) 100%);
+  }
+  /* Match the team fade instead of inheriting the Services mobile paper. */
+  .about-page .services-closing { --paper: inherit; }
   .about-team__layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "portrait" "caption"; gap: 1.5rem; }
   .about-team__intro-block { display: grid; width: 100%; padding: 0; gap: 1rem; }
   .about-team__intro-block > h2 { font-size: clamp(2.4rem, 9vw, 3.5rem); line-height: 1.04; max-width: 12ch; }

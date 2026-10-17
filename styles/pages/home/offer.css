@@ -611,7 +611,6 @@
 }
 
 @media (max-width: 640px) {
-  .offer__gradients { display: none; }
   .offer__copy {
     width: min(calc(100% - 1.5rem), 21.625rem);
     margin-top: var(--editorial-space);
